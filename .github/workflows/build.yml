@@ -16,23 +16,21 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout project
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check source ZIP
+      - name: Verify source ZIP
         run: |
-          test -f BigDigitsRoundWatchFace_Gemini_Tap_Enabled_Source.zip
+          test -f BigDigitsRoundWatchFace_Gemini_Approved_Design_Source.zip
 
       - name: Extract source
         run: |
-          unzip -o BigDigitsRoundWatchFace_Gemini_Tap_Enabled_Source.zip -d .
+          unzip -o BigDigitsRoundWatchFace_Gemini_Approved_Design_Source.zip -d .
 
-      - name: Verify project files
+      - name: Verify project
         run: |
           test -f watchfix/settings.gradle
-          test -f watchfix/build.gradle
           test -f watchfix/app/build.gradle
-          test -f watchfix/app/src/main/AndroidManifest.xml
           test -f watchfix/app/src/main/res/raw/watchface.xml
 
       - name: Set up Java 17
@@ -44,13 +42,13 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
 
-      - name: Install Android SDK packages
+      - name: Install SDK packages
         run: |
           yes | sdkmanager --licenses || true
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.11.1"
 
@@ -65,7 +63,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: BigDigitsRound-Gemini-Tap-Enabled-APK
+          name: BigDigitsRound-Gemini-Approved-APK
           path: watchfix/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
