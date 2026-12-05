@@ -1,4 +1,3 @@
-
 name: Build Big Digits Round Watch Face
 
 on:
@@ -21,16 +20,17 @@ jobs:
 
       - name: Verify source ZIP
         run: |
-          test -f BigDigitsRoundWatchFace_Gemini_Approved_Design_Source.zip
+          test -f BigDigitsRoundWatchFace_All_Three_Tap_Actions_Source.zip
 
       - name: Extract source
         run: |
-          unzip -o BigDigitsRoundWatchFace_Gemini_Approved_Design_Source.zip -d .
+          unzip -o BigDigitsRoundWatchFace_All_Three_Tap_Actions_Source.zip -d .
 
-      - name: Verify project
+      - name: Verify project files
         run: |
           test -f watchfix/settings.gradle
           test -f watchfix/app/build.gradle
+          test -f watchfix/app/src/main/AndroidManifest.xml
           test -f watchfix/app/src/main/res/raw/watchface.xml
 
       - name: Set up Java 17
@@ -42,7 +42,7 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
 
-      - name: Install SDK packages
+      - name: Install Android SDK packages
         run: |
           yes | sdkmanager --licenses || true
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
@@ -63,7 +63,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: BigDigitsRound-Gemini-Approved-APK
+          name: BigDigitsRound-All-Three-Tap-Actions-APK
           path: watchfix/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
