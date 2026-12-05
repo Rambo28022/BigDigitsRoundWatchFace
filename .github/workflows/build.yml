@@ -21,11 +21,11 @@ jobs:
 
       - name: Check source ZIP
         run: |
-          test -f BigDigitsRoundWatchFace_Theme_Matched_Gemini_Source.zip
+          test -f BigDigitsRoundWatchFace_Gemini_Tap_Enabled_Source.zip
 
       - name: Extract source
         run: |
-          unzip -o BigDigitsRoundWatchFace_Theme_Matched_Gemini_Source.zip -d .
+          unzip -o BigDigitsRoundWatchFace_Gemini_Tap_Enabled_Source.zip -d .
 
       - name: Verify project files
         run: |
@@ -65,7 +65,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: BigDigitsRound-Theme-Matched-Gemini-APK
+          name: BigDigitsRound-Gemini-Tap-Enabled-APK
           path: watchfix/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
