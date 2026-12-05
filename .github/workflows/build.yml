@@ -21,7 +21,7 @@ jobs:
 
       - name: Extract watch face source
         run: |
-          unzip -o BigDigitsRoundWatchFace_Customisable_Source.zip -d .
+          unzip -o BigDigitsRoundWatchFace_Colours_And_Complications_Source.zip -d .
           ls -la
           ls -la watchfix
 
