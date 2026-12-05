@@ -1,3 +1,4 @@
+
 name: Build Big Digits Round Watch Face
 
 on:
@@ -20,11 +21,11 @@ jobs:
 
       - name: Verify source ZIP
         run: |
-          test -f BigDigitsRoundWatchFace_All_Three_Tap_Actions_Source.zip
+          test -f BigDigitsRoundWatchFace_Theme_Responsive_Gemini_Source.zip
 
       - name: Extract source
         run: |
-          unzip -o BigDigitsRoundWatchFace_All_Three_Tap_Actions_Source.zip -d .
+          unzip -o BigDigitsRoundWatchFace_Theme_Responsive_Gemini_Source.zip -d .
 
       - name: Verify project files
         run: |
@@ -63,7 +64,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: BigDigitsRound-All-Three-Tap-Actions-APK
+          name: BigDigitsRound-Theme-Responsive-Gemini-APK
           path: watchfix/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
