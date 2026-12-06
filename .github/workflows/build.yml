@@ -1,4 +1,4 @@
-name: Build Big Digits Round - Matte Charcoal Theme Responsive
+name: Build Big Digits Round - All Icons Theme Responsive
 
 on:
   workflow_dispatch:
@@ -18,9 +18,9 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Extract refined theme-responsive source
+      - name: Extract All Icons Theme Responsive source
         run: |
-          unzip -o BigDigitsRoundWatchFace_Matte_Charcoal_Icons_Refined_Theme_Responsive_Source.zip -d .
+          unzip -o BigDigitsRoundWatchFace_Matte_Charcoal_Icons_All_Theme_Responsive_Source.zip -d .
 
       - name: Verify project files
         run: |
@@ -29,7 +29,6 @@ jobs:
           test -f watchfix_edit/app/build.gradle
           test -f watchfix_edit/app/src/main/AndroidManifest.xml
           test -f watchfix_edit/app/src/main/res/raw/watchface.xml
-          test -f watchfix_edit/app/src/main/res/drawable/icon_center_glyph.png
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
@@ -61,7 +60,8 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: BigDigitsRound-Matte-Charcoal-Theme-Responsive-APK
+          name: BigDigitsRound-All-Icons-Theme-Responsive-APK
           path: watchfix_edit/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+          
