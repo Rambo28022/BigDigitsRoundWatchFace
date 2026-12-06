@@ -1,40 +1,23 @@
 
-name: Build Big Digits Round Watch Face
+name: Build Big Digits Round - Matte Charcoal Icons
 
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: ["main"]
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: Build Galaxy Watch Face
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Verify source ZIP
-        run: |
-          test -f BigDigitsRoundWatchFace_Theme_Responsive_Gemini_Source.zip
-
-      - name: Extract source
-        run: |
-          unzip -o BigDigitsRoundWatchFace_Theme_Responsive_Gemini_Source.zip -d .
-
-      - name: Verify project files
-        run: |
-          test -f watchfix/settings.gradle
-          test -f watchfix/app/build.gradle
-          test -f watchfix/app/src/main/AndroidManifest.xml
-          test -f watchfix/app/src/main/res/raw/watchface.xml
-
-      - name: Set up Java 17
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -42,30 +25,21 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
-
-      - name: Install Android SDK packages
-        run: |
-          yes | sdkmanager --licenses || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        with:
+          packages: "platforms;android-35,build-tools;35.0.0"
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: "8.11.1"
 
-      - name: Build APK
-        working-directory: watchfix
+      - name: Build debug APK
         run: gradle --no-daemon :app:assembleDebug
-
-      - name: Verify APK
-        run: |
-          test -f watchfix/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: BigDigitsRound-Theme-Responsive-Gemini-APK
-          path: watchfix/app/build/outputs/apk/debug/app-debug.apk
+          name: BigDigitsRound-Matte-Charcoal-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 14
           
