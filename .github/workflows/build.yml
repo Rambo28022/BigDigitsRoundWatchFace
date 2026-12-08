@@ -1,4 +1,4 @@
-name: Build Big Digits Round - All Icons Theme Responsive
+name: Build Big Digits Round - Uniform Smooth Icon Borders
 
 on:
   workflow_dispatch:
@@ -18,9 +18,9 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Extract All Icons Theme Responsive source
+      - name: Extract Uniform Smooth Icon Borders source
         run: |
-          unzip -o BigDigitsRoundWatchFace_Matte_Charcoal_Icons_All_Theme_Responsive_Source.zip -d .
+          unzip -o BigDigitsRoundWatchFace_Matte_Charcoal_Icons_Uniform_Smooth_Borders_Source.zip -d .
 
       - name: Verify project files
         run: |
@@ -60,7 +60,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: BigDigitsRound-All-Icons-Theme-Responsive-APK
+          name: BigDigitsRound-Uniform-Smooth-Icon-Borders-APK
           path: watchfix_edit/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
